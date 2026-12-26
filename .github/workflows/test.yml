@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 The cython-iscsi Authors
+#
+# SPDX-License-Identifier: MIT
+
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+    - run: sudo apt-get update
+    - run: sudo apt-get install -y libiscsi-dev
+    - run: pip install . pytest
+    - run: pytest -vv
