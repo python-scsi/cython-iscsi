@@ -8,8 +8,11 @@ queue_rules:
       queue_conditions:
         - "#approved-reviews-by >= 1"
       merge_conditions:
-        - status-success = Travis CI - Pull Request
         - check-success = pre-commit
+        - check-success = pytest (3.11)
+        - check-success = pytest (3.12)
+        - check-success = pytest (3.13)
+        - check-success = pytest (3.14)
 
 pull_request_rules:
     - name: Automatic queue on approval
